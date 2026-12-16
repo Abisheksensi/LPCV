@@ -1,4 +1,12 @@
-torch>=2.1.0
-torchvision>=0.16.0
-pillow>=10.0.0
-numpy>=1.24.0
+# Test-set builder (tools/prepare_ilias_testset.py)
+datasets>=3.0.0
+Pillow>=10.0.0
+
+# Exercise 1 notebook (ex1_simple.ipynb)
+torch>=2.1
+transformers>=4.40
+numpy>=1.24
+scikit-learn>=1.3
+qai-hub>=0.20
+onnx>=1.15
+ipykernel

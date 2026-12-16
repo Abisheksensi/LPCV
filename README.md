@@ -1,25 +1,43 @@
-# Lightweight Segmentation with Linear Quantization
+# LPCV-1: LPCVC 2027 Track 1 practice
 
-Runs `lraspp_mobilenet_v3_large` (MobileNetV3-Large + LR-ASPP) in FP32 and static linear INT8 using PyTorch FX Graph Mode Quantization.
+Learning exercises for the IEEE Low-Power Computer Vision Challenge 2027, Track 1 (Object Retrieval).
 
-## Setup
+## Folder layout
+
+```
+LPCV-1/
+  ex1_simple.ipynb            Exercise 1 notebook (start here)
+  data/
+    ex1_data/                 test set: 100 ILIAS objects
+    ex1_data_small/           test set: 5 objects, for quick checks
+  tools/
+    prepare_ilias_testset.py  builds the test sets from ILIAS (Hugging Face)
+  archive/                    earlier script version of Exercise 1 (not needed)
+  requirements.txt
+```
+
+## Setup (once)
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+qai-hub configure --api_token YOUR_TOKEN
 ```
 
-## Run
+## Exercise 1: CLIP on a Qualcomm device, FP32 vs INT8
 
-Benchmark FP32 vs. INT8 on a synthetic input:
+1. Open `ex1_simple.ipynb` in VS Code and select the `.venv` kernel.
+2. In the first cell, set `DEVICE` to a Snapdragon device from your AI Hub list.
+3. Run the cells in order with Shift+Enter.
+
+Steps 1-4 run on the laptop. Steps 5-8 use Qualcomm AI Hub. Step 9 prints the comparison.
+
+## Rebuilding the test set
+
+Run from this folder:
 
 ```bash
-python segment_quantize.py
-```
-
-Run on an image and save the quantized segmentation mask:
-
-```bash
-python segment_quantize.py --image path/to/image.jpg --output mask_int8.png
+python tools/prepare_ilias_testset.py --inspect_only
+python tools/prepare_ilias_testset.py --overwrite
 ```
