@@ -25,13 +25,13 @@ pip install -r requirements.txt
 qai-hub configure --api_token YOUR_TOKEN
 ```
 
-## Exercise 1: CLIP on a Qualcomm device, FP32 vs INT8
+## Exercise 1: CLIP on Arduino VENTUNO Q, FP32 vs INT8
 
 1. Open `ex1_simple.ipynb` in VS Code and select the `.venv` kernel.
-2. In the first cell, set `DEVICE` to a Snapdragon device from your AI Hub list.
+2. The notebook selects `Arduino VENTUNO Q` from your Qualcomm AI Hub device list.
 3. Run the cells in order with Shift+Enter.
 
-Steps 1-4 run on the laptop. Steps 5-8 use Qualcomm AI Hub. Step 9 prints the comparison.
+Steps 1-4 run on the laptop. Steps 5-8 use Arduino VENTUNO Q through Qualcomm AI Hub. Step 9 prints the comparison.
 
 ## Rebuilding the test set
 
